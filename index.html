@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- TAG VIEWPORT PENTING: Agar ukuran layar otomatis menyesuaikan di HP maupun Laptop -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMPIA BEEF — Good Food, Good Mood!</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <!-- Menghubungkan CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" onclick="navigateTo('home'); return false;">
+        <img src="images/logo produk1.png" alt="Logo Lumpia Beef" class="brand-logo-img">
+      </a>
+
+      <ul class="nav-links">
+        <li><button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button></li>
+        <li><button class="nav-link" data-page="menu" onclick="navigateTo('menu')">Menu</button></li>
+        <li><button class="nav-link" data-page="review" onclick="navigateTo('review')">Penilaian</button></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/6289673428040?text=Halo%20Admin%20Lumpia%20Beef,%20saya%20ingin%20memesan."
+          class="btn-pesan-sekarang" target="_blank">
+          PESAN SEKARANG
+        </a>
+        <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Menu Hamburger Mobile -->
+    <div class="mobile-menu" id="mobile-menu">
+      <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+      <button class="nav-link" data-page="menu" onclick="navigateTo('menu')">Menu</button>
+      <button class="nav-link" data-page="review" onclick="navigateTo('review')">Penilaian</button>
+      <a href="https://wa.me/6289673428040?text=Halo%20Admin%20Lumpia%20Beef,%20saya%20ingin%20memesan."
+        class="btn btn-red" target="_blank" style="margin-top: 10px; text-align: center;">
+        PESAN SEKARANG
+      </a>
+    </div>
+  </header>
+
+  <!-- Menu Hamburger Mobile -->
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button>
+    <button class="nav-link" data-page="menu" onclick="navigateTo('menu')">Menu</button>
+    <button class="nav-link" data-page="review" onclick="navigateTo('review')">Penilaian</button>
+  </div>
+  </header>
+
+  <main>
+    <!-- PAGE 01: HOME (DEFAULT AKTIF) -->
+    <section id="page-home" class="page-section hero-section active">
+      <div class="container">
+        <div class="hero-box">
+          <div>
+            <div class="hero-tag">🔥 MODERN GEN-Z STREET FOOD</div>
+            <h1 class="hero-title">GOOD FOOD, <span>GOOD MOOD!</span></h1>
+            <p class="hero-desc">
+              Renyah di luar, nikmat di dalam. Pilih lumpia favoritmu dan nikmati setiap gigitannya!
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-yellow" onclick="navigateTo('order')">⚡ ORDER NOW</button>
+              <button class="btn btn-white" onclick="navigateTo('menu')">🌯 EXPLORE MENU</button>
+            </div>
+
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-img-frame">
+              <img src="images/foto lumpia.jpeg" alt="Lumpia Beef Renyah" />
+            </div>
+            <div class="floating-sticker">100% CRISPY & JUICY!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-strip">
+        <div class="marquee-track">
+          ★ GOOD FOOD, GOOD MOOD! ★ RENYAH DI LUAR, NIKMAT DI DALAM ★ LUMPIA SMOKED BEEF ★ LUMPIA BEEF PATTY ★ SPICY •
+          BBQ • KEJU ★
+          ★ GOOD FOOD, GOOD MOOD! ★ RENYAH DI LUAR, NIKMAT DI DALAM ★ LUMPIA SMOKED BEEF ★ LUMPIA BEEF PATTY ★ SPICY •
+          BBQ • KEJU ★
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 02: MENU MAKANAN -->
+    <section id="page-menu" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge-sticker">3 VARIAN FAVORIT</span>
+          <h2>PICK YOUR FAVORITE!</h2>
+          <p>Pilih varian lumpia favoritmu, lalu racik saus serta tambahan topping sesuai selera.</p>
+        </div>
+
+        <div class="menu-grid" id="menu-cards-container"></div>
+
+        <div class="sauce-addons-box">
+          <div class="card-brutal">
+            <h3>🌶️ PILIHAN VARIAN SAUS</h3>
+            <p style="margin-top: 6px; font-size: 0.9rem;">Gratis 1 pilihan saus utama pada setiap pesanan lumpia:</p>
+            <div class="pill-list">
+              <span class="info-pill">🔥 Spicy (Saus Pedas)</span>
+              <span class="info-pill">🍖 BBQ (Saus Barbeque)</span>
+              <span class="info-pill">🧀 Keju (Saus Keju)</span>
+            </div>
+          </div>
+
+          <div class="card-brutal">
+            <h3>➕ PILIHAN TAMBAHAN (ADD-ONS)</h3>
+            <p style="margin-top: 6px; font-size: 0.9rem;">Bikin porsi makin puas dengan tambahan ekstra:</p>
+            <div class="pill-list" id="addons-info-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 04: PENILAIAN PELANGGAN -->
+    <section id="page-review" class="page-section">
+      <div class="container">
+        <div class="review-hero">
+          <div class="stars-row">⭐⭐⭐⭐⭐</div>
+          <span class="badge-sticker" style="background: var(--white);">CUSTOMER REVIEWS</span>
+          <h2 style="font-size: clamp(2rem, 4vw, 3rem); margin: 16px 0;">LOVE OUR LUMPIA?</h2>
+          <p style="font-size: 1.1rem; font-weight: 600; max-width: 560px; margin: 0 auto 28px;">
+            Sudah mencoba Lumpia Beef kami? Yuk, bagikan pengalamanmu dan bantu pelanggan lain menemukan menu favorit
+            mereka!
+          </p>
+          <a href="https://maps.app.goo.gl/ZRL44EBztdkshRwR8" target="_blank" rel="noopener noreferrer"
+            class="btn btn-red">
+            📍 REVIEW ON GOOGLE
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-logo" style="margin-bottom: 12px;">
+              <div class="brand-icon">🌯</div>
+              <div class="brand-text">LUMPIA <span>BEEF</span></div>
+            </div>
+            <p style="color: var(--yellow); font-weight: 800; margin-bottom: 8px;">"GOOD FOOD, GOOD MOOD!"</p>
+            <p style="font-size: 0.9rem; color: #ccc;">
+              Jajanan lumpia beef kekinian yang renyah di luar dan melimpah isiannya di dalam.
+            </p>
+          </div>
+
+          <div>
+            <h4 style="color: var(--yellow); text-transform: uppercase;">Navigasi</h4>
+            <ul class="footer-links">
+              <li><button onclick="navigateTo('home')">Home</button></li>
+              <li><button onclick="navigateTo('menu')">Menu Makanan</button></li>
+              <li><button onclick="navigateTo('review')">Penilaian Pelanggan</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 style="color: var(--yellow); text-transform: uppercase;">Media Sosial & Info</h4>
+            <ul class="footer-links">
+              <li><a href="https://www.instagram.com/m4n.pr3c?gwpx=dTQxNW1hcHFjNmpv" target="_blank">Instagram
+                  (@lumpiabeeflumer.id)</a></li>
+              <li><a href="https://www.tiktok.com/@lumpiabeef_lumerr1?is_from_webapp=1&sender_device=pc"
+                  target="_blank">TikTok (@lumpiabeeflumer.id)</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 LUMPIA BEEF. All Rights Reserved.</span>
+          <span>Modern Gen-Z Street Food</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Menghubungkan JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
